@@ -1,0 +1,22 @@
+<section class="admin-content">
+  <div class="admin-heading"><div><h1>Categories</h1></div><span>{{ categories.length }} categories</span></div>
+  <div *ngIf="error" class="status-error mb-3" role="alert">{{ error }}</div>
+  <div class="surface-card category-form-card">
+    <div class="form-card-title"><strong>{{ editingId ? 'Edit category' : 'Add category' }}</strong></div>
+    <form [formGroup]="form" (ngSubmit)="save()" class="category-form" novalidate>
+      <div class="flex-grow-1"><label class="visually-hidden" for="category-name">Category name</label><input id="category-name" class="form-control" formControlName="name" maxlength="80" placeholder="e.g. Kitchen & Dining"><small class="field-error" *ngIf="form.controls.name.invalid && form.controls.name.touched">Enter a name (80 characters max).</small></div>
+      <button class="btn btn-primary" type="submit" [disabled]="saving">{{ saving ? 'Saving…' : (editingId ? 'Save changes' : 'Add category') }}</button>
+      <button *ngIf="editingId" class="btn btn-light" type="button" (click)="cancelEdit()">Cancel</button>
+    </form>
+  </div>
+
+  <div class="category-list-heading"><h2>Current categories</h2></div>
+  <div *ngIf="loading" class="loading-state"><span class="spinner-border spinner-border-sm text-success"></span> Loading categories…</div>
+  <div *ngIf="!loading" class="surface-card category-list">
+    <div *ngFor="let category of categories; let last = last" class="category-row" [class.last-row]="last">
+      <div class="category-info"><strong>{{ category.name }}</strong><small>{{ category.products?.length ?? 0 }} products</small></div>
+      <div class="category-actions"><button type="button" class="table-action" (click)="edit(category)">Edit</button><button type="button" class="table-action delete-action" (click)="remove(category)">Delete</button></div>
+    </div>
+    <div *ngIf="!categories.length" class="empty-categories">No categories yet. Add your first one above.</div>
+  </div>
+</section>

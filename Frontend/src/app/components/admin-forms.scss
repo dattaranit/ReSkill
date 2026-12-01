@@ -1,0 +1,22 @@
+.admin-page { max-width: 930px; padding-bottom: 25px; }
+.back-link { display: inline-block; margin-bottom: 14px; color: var(--bs-primary); font-size: .9rem; text-decoration: none; }
+.back-link:hover { color: var(--bs-primary); }
+.form-heading { margin-bottom: 24px; }
+.form-heading .display-title { margin: 0 0 16px; font-size: 2rem; }
+.form-heading .display-title em { color: var(--bs-primary); font-weight: 500; }
+.form-heading p { max-width: 410px; color: var(--muted); }
+.heading-divider { margin: 0 5px; color: #b8c1ba; }
+.form-card { padding: 20px; }
+.form-section-title { display: flex; align-items: center; gap: 13px; margin: 0 0 18px; }
+.form-section-title > span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 4px; background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); font-size: .73rem; font-weight: 700; }
+.form-section-title strong, .form-section-title small { display: block; }
+.form-section-title strong { color: #2d3932; font-size: .9rem; }
+.form-section-title small { margin-top: 3px; color: #939b96; font-size: .74rem; }
+.form-label { margin-bottom: 7px; color: #4f5b54; font-size: .8rem; font-weight: 650; }
+.form-control, .form-select { min-height: 38px; font-size: .9rem; }
+textarea.form-control { min-height: unset; }
+.input-group-text { border-color: #ced4da; background: #f5f5f5; color: #555; }
+.field-error { display: block; margin-top: 5px; color: #b34739; font-size: .72rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #ddd; }
+.loading-state { display: flex; justify-content: center; gap: 10px; padding: 30px; color: #7b857e; }
+@media (max-width: 575.98px) { .form-card { padding: 21px 17px; } }

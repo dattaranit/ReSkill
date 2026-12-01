@@ -1,0 +1,11 @@
+<section class="container page-wrap admin-layout">
+  <aside class="admin-sidebar surface-card">
+    <h2>Admin</h2>
+    <nav aria-label="Admin navigation">
+      <a routerLink="/admin/products/new" routerLinkActive="selected">Add product</a>
+      <a routerLink="/admin/categories" routerLinkActive="selected">Categories</a>
+      <a routerLink="/" class="sidebar-shop">Back to products</a>
+    </nav>
+  </aside>
+  <div class="admin-workspace"><router-outlet></router-outlet></div>
+</section>

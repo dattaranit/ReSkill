@@ -1,0 +1,19 @@
+<header class="site-header navbar navbar-expand-sm navbar-dark bg-primary">
+  <div class="container header-inner">
+    <a class="brand" routerLink="/" aria-label="Store home">
+      <span>Store</span>
+    </a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Shop</a>
+      <a *ngIf="auth.isAdmin$ | async" class="nav-link" routerLink="/admin/categories">Manage</a>
+      <a *ngIf="!(auth.isAdmin$ | async)" class="nav-link" routerLink="/login">Admin sign in</a>
+      <button *ngIf="auth.isAdmin$ | async" class="nav-link signout-link" type="button" (click)="logout()">Sign out</button>
+    </nav>
+  </div>
+</header>
+<main><router-outlet></router-outlet></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>Product Catalog</span>
+  </div>
+</footer>

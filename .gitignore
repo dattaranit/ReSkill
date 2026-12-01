@@ -1,0 +1,48 @@
+# .NET build output and local tooling
+**/bin/
+**/obj/
+**/.vs/
+.vs/
+.dotnet-home/
+.nuget-packages/
+
+# Visual Studio user-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Publish profiles and local deployment credentials
+**/Properties/PublishProfiles/
+
+# Local configuration and secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+.env
+.env.*
+!.env.example
+
+# SQLite runtime databases (keep SQL schema/seed scripts)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Angular / Node build output and dependencies
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+**/tmp/
+**/out-tsc/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE and operating system files
+.idea/
+.history/
+.DS_Store
+Thumbs.db
+Desktop.ini

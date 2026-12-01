@@ -1,0 +1,9 @@
+.admin-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 20px; padding-bottom: 20px; }
+.admin-sidebar { padding: 16px; }
+.admin-sidebar h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.admin-sidebar nav { display: grid; gap: 4px; }
+.admin-sidebar nav a { padding: 8px; color: #444; text-decoration: none; }
+.admin-sidebar nav a:hover, .admin-sidebar nav a.selected { color: var(--bs-primary); text-decoration: underline; }
+.admin-sidebar nav .sidebar-shop { margin-top: 8px; border-top: 1px solid #ddd; padding-top: 12px; }
+.admin-workspace { min-width: 0; }
+@media (max-width: 767.98px) { .admin-layout { grid-template-columns: 1fr; gap: 12px; } .admin-sidebar nav { grid-template-columns: repeat(3, 1fr); } }

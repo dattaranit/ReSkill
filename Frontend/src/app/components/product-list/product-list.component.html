@@ -1,0 +1,66 @@
+<section class="container page-wrap product-page">
+  <div class="shop-heading">
+    <h1 class="display-title">Products</h1>
+    <p>Browse products by category, price, or availability.</p>
+  </div>
+
+  <section class="catalog-section" id="catalog">
+    <div class="catalog-heading">
+      <h2>Product list</h2>
+      <span>{{ result.totalCount }} products</span>
+    </div>
+
+    <div class="filter-bar surface-card">
+      <label class="filter-control">
+        <span>Category</span>
+        <select class="form-select" [(ngModel)]="categoryId" (ngModelChange)="filterByCategory()" aria-label="Filter products by category">
+          <option value="">All categories</option>
+          <option *ngFor="let category of categories" [value]="category.categoryId">{{ category.name }}</option>
+        </select>
+      </label>
+      <label class="filter-control sort-control">
+        <span>Sort by</span>
+        <select class="form-select" [value]="sortBy + ':' + sortOrder" (change)="changeSort($any($event.target).value)" aria-label="Sort products">
+          <option value="name:asc">Name, A–Z</option>
+          <option value="name:desc">Name, Z–A</option>
+          <option value="price:asc">Price, low to high</option>
+          <option value="price:desc">Price, high to low</option>
+          <option value="stock:desc">Most in stock</option>
+          <option value="productId:desc">Newest first</option>
+        </select>
+      </label>
+      <div class="page-size"><span>Show</span><select class="form-select" [(ngModel)]="pageSize" (ngModelChange)="page = 1; loadProducts()" aria-label="Products per page"><option [ngValue]="10">10</option><option [ngValue]="20">20</option><option [ngValue]="50">50</option></select></div>
+    </div>
+
+    <div *ngIf="error" class="status-error mt-3" role="alert">{{ error }}</div>
+    <div *ngIf="loading" class="loading-state"><span class="spinner-border spinner-border-sm text-success" aria-hidden="true"></span> Gathering the good stuff…</div>
+
+    <div *ngIf="!loading" class="surface-card table-card">
+      <div class="table-responsive">
+        <table class="table align-middle product-table mb-0">
+          <thead><tr>
+            <th scope="col"><button class="sort-heading" (click)="sort('name')">Product <span>{{ sortBy === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}</span></button></th>
+            <th scope="col">Category</th>
+            <th scope="col"><button class="sort-heading" (click)="sort('price')">Price <span>{{ sortBy === 'price' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}</span></button></th>
+            <th scope="col"><button class="sort-heading" (click)="sort('stock')">Availability <span>{{ sortBy === 'stock' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}</span></button></th>
+            <th *ngIf="isAdmin" scope="col" class="text-end">Manage</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let product of result.items">
+              <td><div class="product-cell"><div><strong>{{ product.name }}</strong><small>{{ product.description }}</small></div></div></td>
+              <td>{{ categoryName(product.categoryId) }}</td>
+              <td class="price-cell">{{ product.price | number:'1.2-2' }}</td>
+              <td>{{ product.stock > 0 ? 'In stock (' + product.stock + ')' : 'Out of stock' }}</td>
+              <td *ngIf="isAdmin" class="text-end"><a class="table-action" [routerLink]="['/admin/products', product.productId, 'edit']">Edit</a><button class="table-action delete-action" (click)="remove(product)">Delete</button></td>
+            </tr>
+            <tr *ngIf="!result.items.length"><td [attr.colspan]="isAdmin ? 5 : 4" class="empty-state">No products found. Try a different category.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span>Showing <strong>{{ result.totalCount ? ((page - 1) * pageSize + 1) : 0 }}–{{ Math.min(page * pageSize, result.totalCount) }}</strong> of {{ result.totalCount }}</span>
+        <div class="pagination-controls"><button type="button" class="btn-page" (click)="pageBack()" [disabled]="page <= 1" aria-label="Previous page">←</button><span>Page <strong>{{ page }}</strong> of {{ result.totalPages || 1 }}</span><button type="button" class="btn-page" (click)="pageForward()" [disabled]="page >= result.totalPages" aria-label="Next page">→</button></div>
+      </div>
+    </div>
+  </section>
+</section>

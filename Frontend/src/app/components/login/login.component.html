@@ -1,0 +1,12 @@
+<section class="container page-wrap login-page">
+  <div class="login-intro"><h1 class="display-title">Admin sign in</h1><a routerLink="/" class="back-link">Back to products</a></div>
+  <div class="surface-card login-card">
+    <h2>Sign in</h2><p class="muted">Use your store administrator account.</p>
+    <div *ngIf="error" class="status-error mb-3" role="alert">{{ error }}</div>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label class="form-label" for="username">Username</label><input id="username" class="form-control mb-3" formControlName="username" autocomplete="username" placeholder="Your username">
+      <label class="form-label" for="password">Password</label><input id="password" class="form-control" type="password" formControlName="password" autocomplete="current-password" placeholder="Your password">
+      <button class="btn btn-primary w-100 mt-4" type="submit" [disabled]="submitting">{{ submitting ? 'Signing in…' : 'Sign in' }}</button>
+    </form>
+  </div>
+</section>
